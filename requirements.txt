@@ -1,0 +1,12 @@
+streamlit
+pandas
+numpy
+plotly
+scikit-learn
+SQLAlchemy
+openpyxl
+python-pptx
+reportlab
+google-generativeai
+statsmodels
+python-dotenv
