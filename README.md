@@ -1,192 +1,670 @@
-<<<<<<< HEAD
-# AI Business Analytics Studio
+# 📊 AI Business Analytics Studio
 
-A Python/Streamlit platform that turns raw business data into actionable insights —
-from raw file upload to AI-generated executive summaries, forecasts, and exportable reports.
+### AI-Powered Business Analytics, Forecasting & Automated Reporting Platform
 
-**Workflow:** Upload → Profile → Clean → Analyze → Ask AI → Predict → Detect → Report
+**AI Business Analytics Studio** is an end-to-end Python and Streamlit platform that transforms raw business datasets into **actionable insights, interactive analytics, forecasts, anomaly detection, customer intelligence, product analytics, AI-generated summaries, and executive-ready reports.**
 
-## Features
+The project combines **Data Analytics + Machine Learning + Generative AI + Automation** into a single workflow instead of treating them as separate notebooks or dashboards.
 
-| Module | What it does |
-|---|---|
-| 📤 Upload | CSV, Excel (multi-sheet), JSON, SQLite, and arbitrary SQL connections |
-| 🔍 Profile | Data quality score, missing values, duplicates, stats, correlation matrix |
-| 🧹 Clean & Transform | Missing-value handling, duplicates, outliers, dtype conversion, transforms, filters — fully undoable |
-| 📊 Analyze | KPI dashboard + 14 chart types (line, bar, grouped bar, pie, scatter, histogram, box, heatmap, area, treemap, funnel, sunburst, violin, gauge) |
-| 🤖 AI Insights | Gemini-powered executive summary: trends, opportunities, risks, recommendations |
-| 💬 Chat with Data | Natural-language Q&A grounded in your dataset |
-| 🔮 Forecast | Linear Trend, Moving Average, Holt-Winters — with backtesting (MAE/MAPE/RMSE) and confidence intervals |
-| 🚨 Anomaly Detection | Time-series spike/drop detection, Z-score, IQR, Isolation Forest (multivariate) |
-| 👥 Customer Analytics | RFM segmentation, CLV estimation, churn-risk scoring, cohort retention |
-| 📦 Product Analytics | Best/slow sellers, margin analysis, ABC (Pareto) classification |
-| 🗄️ SQL Workspace | Query your loaded dataset directly with SQL (SQLite dialect) |
-| 📄 Report Generator | Export PDF, Excel, CSV, and PowerPoint reports |
+---
 
-### What makes it different
+## 🚀 Project Overview
 
-The app doesn't assume a fixed schema. `modules/data_utils.py` uses **semantic column
-mapping** — fuzzy keyword + dtype matching — to auto-detect business roles (revenue,
-date, customer_id, product, etc.) regardless of how columns are named in the source
-file. Every analytics module reads from this role map, so the same app works across
-different datasets without code changes. The role mapping is also editable in the
-Upload tab if auto-detection gets something wrong.
+Traditional dashboards usually require users to manually explore charts and identify what matters.
 
-## Project Structure
+This project goes further:
 
+```text
+Raw Business Data
+        ↓
+Data Profiling
+        ↓
+Cleaning & Transformation
+        ↓
+Business Analytics
+        ↓
+AI Insights
+        ↓
+Forecasting
+        ↓
+Anomaly Detection
+        ↓
+Customer & Product Intelligence
+        ↓
+Executive Report / Alert
 ```
-ai_business_analytics_studio/
-├── app.py                  # Main Streamlit app (12 tabs)
-├── requirements.txt
+
+The platform is designed to answer not only:
+
+> **"What happened?"**
+
+but also:
+
+> **"Why does it matter, what might happen next, and what should we investigate?"**
+
+---
+
+## ✨ Key Features
+
+### 📤 Data Ingestion
+
+Supports business datasets through:
+
+* CSV
+* Excel
+* JSON
+* SQLite
+* SQL/database-oriented workflows
+
+### 🔍 Automated Data Profiling
+
+Provides:
+
+* Data quality assessment
+* Missing-value analysis
+* Duplicate detection
+* Descriptive statistics
+* Correlation analysis
+* Data-type inspection
+
+### 🧹 Data Cleaning & Transformation
+
+Includes:
+
+* Missing-value handling
+* Duplicate removal
+* Outlier handling
+* Data-type conversion
+* Transformations
+* Filtering
+
+Cleaning operations are designed to be reversible within the application workflow.
+
+### 📊 Business Analytics
+
+Generates business KPIs and interactive visualizations including:
+
+* Line charts
+* Bar charts
+* Grouped bar charts
+* Pie charts
+* Scatter plots
+* Histograms
+* Box plots
+* Heatmaps
+* Area charts
+* Treemaps
+* Funnel charts
+* Sunburst charts
+* Violin plots
+* Gauge visualizations
+
+### 🤖 AI-Powered Insights
+
+Uses the **Google Gemini API** to generate:
+
+* Executive summaries
+* Key trends
+* Business opportunities
+* Potential risks
+* Recommendations
+
+The AI layer works on top of the analytical results rather than replacing the underlying calculations.
+
+### 💬 Chat With Data
+
+Users can ask natural-language questions about their dataset.
+
+Example questions:
+
+```text
+Which products generated the highest revenue?
+
+Which month had the strongest sales?
+
+What are the major trends in the dataset?
+
+Are there unusual changes in sales?
+
+Which customer segments appear most valuable?
+```
+
+### 🔮 Forecasting
+
+Supports:
+
+* Linear Trend
+* Moving Average
+* Holt-Winters
+
+Forecast performance can be evaluated using:
+
+* MAE
+* MAPE
+* RMSE
+* Historical backtesting
+
+### 🚨 Anomaly Detection
+
+Multiple approaches are available:
+
+* Z-score
+* IQR
+* Time-series spike/drop detection
+* Isolation Forest
+
+This allows unusual business behavior to be identified automatically.
+
+### 👥 Customer Analytics
+
+Includes:
+
+* RFM segmentation
+* Customer Lifetime Value estimation
+* Churn-risk scoring
+* Cohort retention analysis
+
+### 📦 Product Analytics
+
+Provides:
+
+* Best-selling products
+* Slow-moving products
+* Revenue analysis
+* Margin analysis
+* ABC/Pareto classification
+
+### 🗄️ SQL Workspace
+
+Allows loaded datasets to be queried using a SQLite-based SQL workflow.
+
+### 📄 Automated Reporting
+
+Generates reports in:
+
+* PDF
+* Excel
+* CSV
+* PowerPoint
+
+---
+
+# 🧠 Key Technical Feature: Semantic Column Mapping
+
+One of the main design decisions in this project is that the application **does not depend on one fixed dataset schema**.
+
+The system uses semantic column mapping to identify business roles such as:
+
+```text
+Revenue
+Date
+Customer ID
+Product
+Quantity
+Cost
+Profit
+```
+
+For example, different datasets may use:
+
+```text
+revenue
+sales
+total_sales
+net_revenue
+amount
+```
+
+Instead of requiring every dataset to use the same column names, the system uses a combination of:
+
+* Keyword matching
+* Fuzzy matching
+* Data types
+* Numeric validation
+* Business-role heuristics
+
+The resulting role map is then consumed by the analytics modules.
+
+This makes the analytics layer more reusable across different business datasets.
+
+---
+
+# 🏗️ Architecture
+
+```text
+                    ┌──────────────────────┐
+                    │      User / Data     │
+                    │      Upload / SQL    │
+                    └──────────┬───────────┘
+                               │
+                               ▼
+                    ┌──────────────────────┐
+                    │   Streamlit App      │
+                    │       app.py         │
+                    └──────────┬───────────┘
+                               │
+                               ▼
+              ┌─────────────────────────────────┐
+              │       Shared Analytics Layer    │
+              │                                 │
+              │ Data Utilities                  │
+              │ Cleaning                        │
+              │ Analytics                       │
+              │ Forecasting                     │
+              │ Anomaly Detection               │
+              │ Customer Analytics              │
+              │ Product Analytics               │
+              │ AI Insights                     │
+              │ Reporting                       │
+              └───────────────┬─────────────────┘
+                              │
+             ┌────────────────┼────────────────┐
+             ▼                ▼                ▼
+        Analytics         ML Models        Gemini AI
+             │                │                │
+             └────────────────┼────────────────┘
+                              ▼
+                    ┌──────────────────────┐
+                    │ Reports / Insights   │
+                    │ Forecasts / Alerts   │
+                    └──────────────────────┘
+```
+
+---
+
+# ⚙️ Automation Pipeline
+
+The project also includes a standalone automation engine:
+
+```text
+pipeline.py
+```
+
+This separates the interactive application from unattended analytics execution.
+
+### Automated workflow
+
+```text
+Data Source
+    ↓
+Load Data
+    ↓
+Clean & Transform
+    ↓
+Anomaly Detection
+    ↓
+Forecasting
+    ↓
+AI Executive Summary
+    ↓
+PDF Report
+    ↓
+Email / Alert
+    ↓
+Execution Log
+```
+
+The pipeline is designed to:
+
+1. Load configured data
+2. Clean and preprocess it
+3. Detect anomalies
+4. Generate forecasts
+5. Evaluate forecasting performance
+6. Generate an AI executive summary
+7. Generate a PDF report
+8. Send reports/alerts through email
+9. Maintain execution logging
+
+The same `modules/` logic is shared between `app.py` and `pipeline.py`, reducing duplicated analytics logic.
+
+---
+
+# 🔗 Automation Integrations
+
+The automation pipeline can be used with:
+
+### Windows Task Scheduler
+
+The repository includes:
+
+```text
+setup_scheduled_task.bat
+```
+
+for scheduled execution.
+
+### n8n
+
+Because `pipeline.py` is a command-line Python script, it can also be integrated into an n8n workflow.
+
+Example:
+
+```text
+Cron / Webhook
+      ↓
+Execute Command
+      ↓
+pipeline.py
+      ↓
+Analytics
+      ↓
+Report / Alert
+```
+
+This allows the analytics engine to become part of a larger automated workflow.
+
+---
+
+# 📁 Project Structure
+
+```text
+ai-business-analytics-studio/
+│
+├── app.py
+├── pipeline.py
 ├── Dockerfile
+├── requirements.txt
+├── README.md
+├── .gitignore
+│
+├── pipeline_config.example.json
+├── setup_scheduled_task.bat
+│
 ├── sample_data/
-│   └── sample_sales.csv    # Synthetic dataset to test the app immediately
+│   └── sample_sales.csv
+│
 └── modules/
-    ├── data_utils.py       # Loaders + semantic column mapping + profiling
-    ├── cleaning.py         # Undoable clean/transform operations
-    ├── analytics.py        # KPIs + 14 chart builders
-    ├── forecasting.py      # 3 forecast models + backtesting
-    ├── anomaly.py          # Z-score, IQR, Isolation Forest, time-series anomalies
-    ├── customer.py         # RFM, CLV, churn risk, cohort retention
-    ├── product.py          # Best/slow movers, margin, ABC classification
-    ├── ai_insights.py      # Gemini executive summary + chat with data
-    └── reports.py          # PDF / Excel / CSV / PPTX export
+    ├── __init__.py
+    ├── data_utils.py
+    ├── cleaning.py
+    ├── analytics.py
+    ├── forecasting.py
+    ├── anomaly.py
+    ├── customer.py
+    ├── product.py
+    ├── ai_insights.py
+    └── reports.py
 ```
 
-## Setup
+---
+
+# 🛠️ Tech Stack
+
+| Category             | Technologies                     |
+| -------------------- | -------------------------------- |
+| **Language**         | Python                           |
+| **Application**      | Streamlit                        |
+| **Data Processing**  | Pandas, NumPy                    |
+| **Visualization**    | Plotly                           |
+| **Machine Learning** | Scikit-learn                     |
+| **Forecasting**      | Statsmodels                      |
+| **Generative AI**    | Google Gemini API                |
+| **Database / SQL**   | SQLite, SQLAlchemy               |
+| **Reporting**        | ReportLab, OpenPyXL, python-pptx |
+| **Deployment**       | Docker                           |
+| **Automation**       | Windows Task Scheduler, n8n      |
+
+---
+
+# 💻 Getting Started
+
+## 1. Clone the Repository
+
+```bash
+git clone https://github.com/naaz-719/ai-business-analytics-studio.git
+cd ai-business-analytics-studio
+```
+
+## 2. Create a Virtual Environment
+
+### Windows
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+```
+
+### macOS / Linux
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+## 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
+```
+
+## 4. Configure AI Features
+
+Create a local `.env` file:
+
+```env
+GEMINI_API_KEY=your_api_key_here
+```
+
+**Never commit `.env` or API credentials to GitHub.**
+
+## 5. Run the Application
+
+```bash
 streamlit run app.py
 ```
 
-The app opens at `http://localhost:8501`.
+The application will normally be available at:
 
-### AI features (optional) — using a .env file (recommended)
-
-Copy the template and fill in your key:
-```bash
-cp .env.example .env
+```text
+http://localhost:8501
 ```
-Edit `.env`:
-```
-GEMINI_API_KEY=your_actual_key_here
-```
-Get a free key at https://aistudio.google.com/apikey. Both `app.py` and `pipeline.py`
-auto-load `.env` on startup via `python-dotenv` — no need to paste the key into the
-sidebar or set a PowerShell environment variable every session.
 
-You can still override it per-session in the app's sidebar "AI Settings" panel if
-you want to use a different key temporarily.
+---
 
-Without any key configured, the app still runs fully — AI Insights falls back to a
-rule-based summary, and Chat with Data will prompt you to add a key.
+# 🐳 Run With Docker
 
-## Docker
+Build the Docker image:
 
 ```bash
 docker build -t ai-business-analytics-studio .
+```
+
+Run it:
+
+```bash
 docker run -p 8501:8501 ai-business-analytics-studio
 ```
 
-## Try it immediately
+---
 
-A synthetic dataset is included at `sample_data/sample_sales.csv` — upload it in the
-Upload tab to explore every module without needing your own data first.
+# 🧪 Included Sample Dataset
 
-## Tech Stack
+The repository includes a synthetic sales dataset:
 
-Python • Streamlit • Pandas • NumPy • Plotly • Scikit-learn • SQLAlchemy • SQLite •
-Gemini API • ReportLab • OpenPyXL • python-pptx • statsmodels • Docker
-
-## 🤖 Automation Layer (`pipeline.py`)
-
-The interactive Streamlit app (`app.py`) is one way to use this project. The other is
-**`pipeline.py`** — a standalone script with zero UI and zero manual clicks, built for
-scheduled/unattended execution. It reuses the exact same `modules/` logic as the app
-(cleaning, anomaly detection, forecasting, AI insights, PDF export) but runs end-to-end
-from the command line and can be triggered on a schedule.
-
-**What it does automatically, on every run:**
-1. Loads fresh data from a configured source
-2. Cleans it (missing values, duplicates, outliers)
-3. Runs anomaly detection — if spikes/drops are found, it fires an **urgent alert email**
-4. Forecasts the next N periods, with backtested accuracy metrics
-5. Generates an AI executive summary (Gemini)
-6. Builds a PDF report
-7. Emails the report to configured recipients
-8. Logs every run (success/failure, rows processed, anomalies found) to `pipeline_log.csv` for audit history
-
-### Configure it
-
-Copy the example config and fill in your email credentials (use a Gmail **app password**,
-never your real password: https://myaccount.google.com/apppasswords):
-
-```bash
-cp pipeline_config.example.json pipeline_config.json
+```text
+sample_data/sample_sales.csv
 ```
 
-Edit `pipeline_config.json`:
-```json
-{
-  "source_path": "sample_data/sample_sales.csv",
-  "email": {
-    "enabled": true,
-    "sender_email": "you@gmail.com",
-    "sender_app_password": "xxxx xxxx xxxx xxxx",
-    "recipients": ["you@example.com"],
-    "alert_recipients": ["you@example.com"]
-  },
-  "gemini_api_key": "your_key_here"
-}
+This allows the application to be tested without requiring an external dataset.
+
+---
+
+# 📸 Screenshots
+
+> Add screenshots of the application here. Recommended screenshots:
+>
+> 1. Main dashboard
+> 2. Data profiling / cleaning
+> 3. Analytics dashboard
+> 4. AI Insights / Chat With Data
+> 5. Forecasting / anomaly detection
+> 6. Generated report
+
+Example:
+
+```markdown
+![Dashboard](screenshots/dashboard.png)
+
+![AI Insights](screenshots/ai-insights.png)
+
+![Forecasting](screenshots/forecasting.png)
 ```
 
-### Run it manually (test)
+---
 
-```bash
-python pipeline.py --source sample_data/sample_sales.csv
+# 📈 Example Business Questions
+
+The platform is designed around practical business questions such as:
+
+**Sales**
+
+* Which products generate the most revenue?
+* Which periods have the strongest sales?
+* How is revenue changing over time?
+
+**Customers**
+
+* Which customers are most valuable?
+* Which customer segments show higher churn risk?
+* How does retention change across cohorts?
+
+**Products**
+
+* Which products are best sellers?
+* Which products are slow-moving?
+* Which products contribute most to overall margin?
+
+**Operations**
+
+* Are there unusual sales spikes or drops?
+* What does the next period's demand look like?
+* Which areas require further investigation?
+
+---
+
+# ⚠️ Known Limitations
+
+### Semantic Mapping
+
+Column mapping is heuristic and may require manual correction for unusual datasets.
+
+### Data Requirements
+
+Certain analytics require specific fields.
+
+For example:
+
+```text
+Customer Analytics
+→ customer_id + date + revenue
+
+Forecasting
+→ sufficient historical observations
+
+Isolation Forest
+→ sufficient complete multivariate data
 ```
 
-### Run it on a schedule (Windows — fully unattended)
+### Database Drivers
 
-Right-click `setup_scheduled_task.bat` → **Run as administrator**. This registers a
-Windows Task Scheduler job that runs `pipeline.py` every day at 8:00 AM automatically,
-even with VS Code closed. Remove it anytime with:
-```powershell
-schtasks /delete /tn "AIBusinessAnalyticsPipeline" /f
+External databases may require additional drivers depending on the database system being connected.
+
+### AI Features
+
+AI functionality requires a valid Gemini API key.
+
+The core data analysis functionality does not depend entirely on the AI layer.
+
+---
+
+# 🔐 Security
+
+Sensitive credentials are intentionally excluded from the repository.
+
+Do **not** commit:
+
+```text
+.env
+API keys
+Passwords
+Gmail App Passwords
+Database credentials
 ```
 
-### Run it via n8n (cross-platform, webhook/event-triggered)
+Use environment variables for sensitive configuration.
 
-Since `pipeline.py` is a plain CLI script, it drops directly into an n8n workflow using
-an **Execute Command** node:
-```
-python pipeline.py --config pipeline_config.json
-```
-Chain this after a **Cron node** (scheduled) or a **Webhook node** (event-triggered —
-e.g. fire whenever a new row lands in a connected Google Sheet or database). This is the
-same integration pattern used in this project's companion app, HirePilot AI.
+The repository's `.gitignore` excludes local environment files and development artifacts.
 
-### Why this matters (positioning for interviews)
+---
 
-This is the difference between a **dashboard** (a tool a human operates) and an
-**automation pipeline** (a system that runs itself and only surfaces a human when
-something needs attention — an anomaly). The architecture supports both from the same
-codebase: `app.py` for interactive exploration, `pipeline.py` for unattended operation,
-sharing one `modules/` logic layer so there's no duplicated code between them.
+# 🎯 What I Learned / Demonstrated
 
-## Notes / Known Limitations
+This project demonstrates practical experience across multiple areas of modern data and AI development:
 
-- **Semantic column mapping is heuristic, not perfect.** For unusual datasets (e.g. a
-  Netflix-style catalog with a `country` column, no real sales columns at all), some
-  roles may resolve to `None` — that's expected and safe. All numeric roles
-  (`revenue`, `quantity`, `cost`, `profit`) are dtype-checked before use, so a text
-  column can never be mistakenly summed as if it were numeric (this was fixed after
-  an early bug where "count" matched as a substring inside "country").
-- SQL Connection mode requires the appropriate DB driver installed (e.g. `psycopg2` for Postgres, `pymysql` for MySQL) — add to `requirements.txt` as needed.
-- Cohort retention and RFM segmentation need a real `customer_id` + `date` + `revenue` — auto-mapping can be overridden in the Upload tab if your columns are named unusually.
-- Isolation Forest anomaly detection needs at least ~10 rows of complete data in the selected columns.
-- Forecast backtesting requires enough historical points (≥ ~10) to hold out a test window; on very small datasets it will silently skip the backtest section.
-=======
-# ai-business-analytics-studio
->>>>>>> aabf864887e0fc12d23293e73d9ada777828c3e1
+* End-to-end data analytics application development
+* Data cleaning and preprocessing
+* Exploratory and business analytics
+* Semantic schema mapping
+* Statistical analysis
+* Machine learning
+* Time-series forecasting
+* Anomaly detection
+* Customer segmentation
+* Product analytics
+* SQL-based analysis
+* Generative AI integration
+* Natural-language data interaction
+* Automated reporting
+* Workflow automation
+* Docker-based deployment
+* Modular Python architecture
+
+The key engineering focus was to build a **reusable analytics system rather than a single-dataset notebook**.
+
+---
+
+# 🔮 Future Improvements
+
+Potential improvements include:
+
+* Cloud deployment
+* Authentication and user management
+* Persistent project storage
+* Additional database connectors
+* Advanced forecasting models
+* Automated model selection
+* More LLM providers
+* RAG-based business knowledge integration
+* Real-time data ingestion
+* Data-quality monitoring
+* Pipeline observability
+* API access for external applications
+
+---
+
+# 👩‍💻 Author
+
+## Naaz Mulla
+
+**Computer Science & Engineering — AI & ML**
+**Honors in Data Science**
+
+Interested in:
+
+**Data Analytics • Data Science • Artificial Intelligence • Machine Learning • Generative AI • Data Engineering • AI Automation**
+
+### Connect
+
+* GitHub: https://github.com/naaz-719
+* LinkedIn: Add your LinkedIn profile URL here
+* Portfolio: Add your portfolio URL here
+
+---
+
+# ⭐ Project
+
+If you find the project useful, consider giving the repository a ⭐.
+
+**Repository:**
+https://github.com/naaz-719/ai-business-analytics-studio
