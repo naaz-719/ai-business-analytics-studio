@@ -6,6 +6,8 @@
 
 The project combines **Data Analytics + Machine Learning + Generative AI + Automation** into a single workflow instead of treating them as separate notebooks or dashboards.
 
+Live APP : https://ai-business-analytics-studiogit-9kns6gx8xm9grnhnpodnkf.streamlit.app/
+
 ---
 
 ## 🚀 Project Overview
