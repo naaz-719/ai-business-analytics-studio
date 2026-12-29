@@ -696,8 +696,6 @@ Interested in:
 ### Connect
 
 * GitHub: https://github.com/naaz-719
-* LinkedIn: Add your LinkedIn profile URL here
-* Portfolio: Add your portfolio URL here
 
 ---
 
